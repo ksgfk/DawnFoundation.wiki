@@ -1,13 +1,9 @@
-# Auto register/自动注册
-* Annotation-based auto-registration tool/基于注解的自动注册工具
+# 自动注册
+* 基于注解的自动注册工具
 ## 注册流程
 1. DawnFoundation在`FMLPreInitializationEvent`阶段收集所有被支持的注解标记的元素，存入单例`RegisterManager`
 2. 需要自动注册的Mod，在`FMLPreInitializationEvent`阶段使用`ModInfo`类内的建造者构造一个`ModInfo`实例，构造时，建造者会从`RegisterManager`根据modid取得本Mod所有可以注册的元素，处理完毕后分类存入`ModInfo`（暂时还是手动分类）
 3. 需要自动注册的Mod在合适位置使用`RegisterManager`下的静态方法，传入`ModInfo`实例，进行注册
-## Registration process
-1. DawnFoundation gets all the supported elements which has supported annotation in the `FMLPreInitializationEvent` stage.After that,stores them in the singleton `RegisterManager`.
-2. Mods that require automatic registration should construct a `ModInfo` instance using the builder in the `ModInfo` class in the `FMLPreInitializationEvent` phase.When constructing,the builder will get all the elements that can be registered by the mod from the `RegisterManager` according to the modid.After processing,store in ModInfo
-3. The mod that needs to be automatically registered should uses the static method in `RegisterManager` in the appropriate location.
 ## 注解
 ### Registry
 * 实现了`IForgeRegistryEntry.Impl<T>`类的元素可以使用该注解
@@ -48,3 +44,7 @@
 ### DimensionTypeRegistry
 * 注册维度
 * 只能添加在类上，如果该类没有继承于`WorldProvider`，会在收集时报错
+## 扩展
+* 需要收集继承IForgeRegistryEntry接口的字段，可以在建造者构建ModInfo时，调用addResponsibleChain方法，在责任链末尾添加一条。（具体用法可以看源码233，描述不清楚）
+* 在注册事件触发时调用RenderManager.registerEntry，第一个参数可以调用ModInfo.getElements，传入自定义需要注册的元素的类型
+* ~~没测试过233~~
