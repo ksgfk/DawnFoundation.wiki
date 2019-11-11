@@ -15,6 +15,10 @@
 * 需要在对应的`RegistryEvent.Register<T>`事件内手动调用对应`RegisterManager`的静态方法注册
 * 目前支持Item、Block、Enchantment、Potion、PotionType、VillagerRegistry.VillagerProfession、Biome、SoundEvent、KeyBinding(仅客户端)
 * 若扫描到的Item和Block拥有`IModelRegistry`接口，则会使用接口的方法注册模型而不是默认方法
+### Skip
+* 只有在使用了Registry里才会生效
+* 只能添加在字段上
+* 使用此注解后，会跳过该字段的自动注册
 ### OreDict
 * 只能添加在字段上，若字段没有继承于`Item`或`Block`，则会打印警告
 * 只在拥有Registry的类内生效
