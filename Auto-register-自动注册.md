@@ -9,7 +9,7 @@
 * 实现了`IForgeRegistryEntry<T>`类的元素可以使用该注解
 * 只能添加在类上，处理注解时会扫描类内所有支持的静态字段，并获取字段对应实例
 * 需要在对应的`RegistryEvent.Register<T>`事件内手动调用对应`RegisterManager`的静态方法注册
-* 目前支持Item、Block、Enchantment、Potion、PotionType、VillagerRegistry.VillagerProfession、Biome、SoundEvent、KeyBinding(仅客户端)
+* 目前支持所有Forge中实现IForgeRegistryEntry接口的类、EntityEntry、KeyBinding(仅客户端)、~~IGuiHandler~~
 * 若扫描到的Item和Block拥有`IModelRegistry`接口，则会使用接口的方法注册模型而不是默认方法
 ### Skip
 * 只有在使用了Registry里才会生效
@@ -45,6 +45,6 @@
 * 注册维度
 * 只能添加在类上，如果该类没有继承于`WorldProvider`，会在收集时报错
 ## 扩展
-* 需要收集继承IForgeRegistryEntry接口的字段，可以在建造者构建ModInfo时，调用addResponsibleChain方法，在责任链末尾添加一条。（具体用法可以看源码233，描述不清楚）
+* 需要收集更多实现IForgeRegistryEntry接口的字段，可以在建造者构建ModInfo时，调用addResponsibleChain方法，在责任链末尾添加一条。（具体用法可以看源码233，描述不清楚）
 * 在注册事件触发时调用RenderManager.registerEntry，第一个参数可以调用ModInfo.getElements，传入自定义需要注册的元素的类型
 * ~~没测试过233~~
