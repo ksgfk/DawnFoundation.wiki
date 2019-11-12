@@ -6,7 +6,7 @@
 3. 需要自动注册的Mod在合适位置使用`RegisterManager`下的静态方法，传入`ModInfo`实例，进行注册
 ## 注解
 ### Registry
-* 实现了`IForgeRegistryEntry.Impl<T>`类的元素可以使用该注解
+* 实现了`IForgeRegistryEntry<T>`类的元素可以使用该注解
 * 只能添加在类上，处理注解时会扫描类内所有支持的静态字段，并获取字段对应实例
 * 需要在对应的`RegistryEvent.Register<T>`事件内手动调用对应`RegisterManager`的静态方法注册
 * 目前支持Item、Block、Enchantment、Potion、PotionType、VillagerRegistry.VillagerProfession、Biome、SoundEvent、KeyBinding(仅客户端)
